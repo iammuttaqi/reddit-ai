@@ -39,13 +39,14 @@ const ask = async () => {
 </script>
 
 <template>
-  <div class="container mx-auto py-8 space-y-8" ref="main_container">
+  <div class="container mx-auto py-8 space-y-2" ref="main_container">
     <UChatPrompt variant="soft" v-model="question" @submit="ask()" placeholder="Ask your question here...">
       <UChatPromptSubmit icon="i-lucide-arrow-down" streaming-color="primary" streaming-variant="subtle"
         streaming-icon="i-lucide-loader" submitted-color="neutral" submitted-variant="subtle"
         submitted-icon="i-lucide-square" :status="status" />
     </UChatPrompt>
 
+    <div v-if="status === 'streaming'" class="px-5 text-xs text-gray-400">Fetching answer...</div>
     <MDC class="bg-elevated/50 p-4 rounded-lg" :value="answer" v-if="answer" />
   </div>
 </template>
